@@ -1,0 +1,37 @@
+public abstract class White
+{
+    public string _input;
+    public char[] _ends = new char[] {'.','?','!'};
+    public char[] _punctuation = new char[] { '.', '?', '!' };
+    public string Input => _input;
+    public White(string input) 
+    {
+        _input = input;
+    }
+    public abstract void Review();
+    public virtual void ChangeText(string text)
+    {
+        _input = text;
+        Review();
+    }
+    protected string[] SplitToSentences()
+    {
+        return _input.Split(_ends, StringSplitOptions.RemoveEmptyEntries);
+    }
+
+    protected string[] SplitToWords()
+    {
+        var rawWords = _input.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        var words = new string[rawWords.Length];
+        for (int i = 0; i < rawWords.Length; i++)
+        {
+            words[i] = rawWords[i].Trim(_punctuation);
+        }
+        var cound = 0;// -1 2015 16th
+        for (int i = 0; cound < words.Length; i++)
+        {
+            if (string.IsNullOrEmpty(words[i]) || Char.IsDigit(words[i][0]))
+                cound++;
+        }
+    }
+}
